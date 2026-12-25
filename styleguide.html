@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Style Guide &amp; Reusable Components — LPPM Portal UTBJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <style>
+    .sg-wrap { max-width: 1120px; margin: 0 auto; padding: 36px 24px 72px; }
+    .sg-section { margin-bottom: 28px; }
+    .sg-pal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 16px; }
+    .sg-pal-col { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 14px; }
+    .sg-pal-title { font-weight: 700; font-size: 14px; margin: 0 0 10px; color: var(--blue-800); }
+    .sg-step { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 6px; margin-bottom: 4px; font-size: 11px; }
+    .sg-chip { width: 32px; height: 22px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.08); flex-shrink: 0; }
+    .sg-hex { font-family: monospace; color: var(--gray-700); margin-left: auto; }
+    .sg-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="sg-wrap">
+    <div class="page-header">
+      <div>
+        <span class="badge badge-info" style="margin-bottom:8px;">UCP 3 — Aturan Umum #3 (Exact Figma Design System)</span>
+        <h1 class="page-title">Style Guide &amp; Reusable Components</h1>
+        <p class="page-subtitle">Palet warna, skala tipografi, dan komponen antarmuka LPPM Portal UTBJ Bandung (D01–D05).</p>
+      </div>
+      <a href="index.html" class="btn btn-primary">← Kembali ke Prototype</a>
+    </div>
+
+    <!-- 1. Exact Color Palette -->
+    <section class="sg-section card">
+      <h2 class="card-title">1. Color Palette (Figma Scale 50–900)</h2>
+      <div class="sg-pal-grid" id="palette-grid"></div>
+    </section>
+
+    <!-- 2. Typography Scale -->
+    <section class="sg-section card">
+      <h2 class="card-title">2. Typography Scale — Inter</h2>
+      <div class="table-wrapper">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Style</th>
+                <th>Size</th>
+                <th>Weight</th>
+                <th>Line Height</th>
+                <th>Penggunaan</th>
+                <th>Preview</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Display</strong></td><td>48px</td><td>Bold (700)</td><td>56px</td><td>Hero / angka utama</td><td><span class="t-display" style="font-size:28px;line-height:1.2;">48px Display</span></td></tr>
+              <tr><td><strong>H1</strong></td><td>40px</td><td>Bold (700)</td><td>48px</td><td>Judul halaman utama</td><td><span class="t-h1" style="font-size:24px;line-height:1.2;">H1 Heading</span></td></tr>
+              <tr><td><strong>H2</strong></td><td>32px</td><td>Semibold (600)</td><td>40px</td><td>Judul section besar</td><td><span class="t-h2" style="font-size:22px;line-height:1.2;">H2 Pengajuan</span></td></tr>
+              <tr><td><strong>H3</strong></td><td>24px</td><td>Semibold (600)</td><td>32px</td><td>Judul card / section</td><td><span class="t-h3" style="font-size:19px;line-height:1.2;">H3 Identitas</span></td></tr>
+              <tr><td><strong>H4</strong></td><td>20px</td><td>Semibold (600)</td><td>28px</td><td>Subjudul</td><td><span class="t-h4">H4 Subjudul</span></td></tr>
+              <tr><td><strong>H5</strong></td><td>18px</td><td>Medium (500)</td><td>28px</td><td>Judul komponen</td><td><span class="t-h5">H5 Komponen</span></td></tr>
+              <tr><td><strong>Body Large</strong></td><td>18px</td><td>Regular (400)</td><td>28px</td><td>Teks penjelasan</td><td><span class="t-body-lg">Teks penjelasan</span></td></tr>
+              <tr><td><strong>Body</strong></td><td>16px</td><td>Regular (400)</td><td>24px</td><td>Teks utama</td><td><span class="t-body">Teks utama portal</span></td></tr>
+              <tr><td><strong>Body Small</strong></td><td>14px</td><td>Regular (400)</td><td>20px</td><td>Deskripsi tambahan</td><td><span class="t-body-sm">Deskripsi tambahan</span></td></tr>
+              <tr><td><strong>Caption</strong></td><td>12px</td><td>Regular (400)</td><td>16px</td><td>Keterangan kecil</td><td><span class="t-caption">Keterangan kecil</span></td></tr>
+              <tr><td><strong>Overline</strong></td><td>11px</td><td>Semibold (600)</td><td>16px</td><td>Label kategori</td><td><span class="t-overline">MENU UTAMA</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Buttons -->
+    <section class="sg-section card">
+      <h2 class="card-title">3. Buttons</h2>
+      <div class="sg-row">
+        <button class="btn btn-primary">Ajukan Proposal →</button>
+        <button class="btn btn-dark">Simpan Perubahan</button>
+        <button class="btn btn-secondary">↓ Unduh Template</button>
+        <button class="btn btn-danger">Hapus Draf</button>
+        <button class="btn btn-disabled-solid" disabled>Pengajuan Ditutup</button>
+      </div>
+    </section>
+
+    <!-- 4. Badges & Status Pills -->
+    <section class="sg-section card">
+      <h2 class="card-title">4. Status Badges &amp; Pills</h2>
+      <div class="sg-row">
+        <span class="badge badge-dot badge-success">Dibuka</span>
+        <span class="badge badge-dot badge-neutral">Ditutup</span>
+        <span class="badge badge-dot badge-info">Diajukan</span>
+        <span class="badge badge-dot badge-success">Proposal Diterima</span>
+        <span class="badge badge-dot badge-warning">Sedang Berjalan</span>
+        <span class="badge badge-dot badge-danger">Proposal Ditolak</span>
+        <span class="badge badge-danger-solid">▲ Format Tidak Valid</span>
+        <span class="badge badge-success">✓ Komposisi Valid (30% / 70%)</span>
+      </div>
+    </section>
+
+    <!-- 5. Alert Banners & Inputs -->
+    <section class="sg-section card">
+      <h2 class="card-title">5. Alert Banners &amp; Validation States</h2>
+      <div class="alert-banner alert-banner-danger">
+        <div class="alert-icon">▲</div>
+        <div>
+          <p class="alert-title">Data Belum Sesuai — Terdapat 2 Bagian yang Perlu Diperbaiki</p>
+          <ul class="alert-list">
+            <li>Judul Penelitian wajib diisi.</li>
+            <li>Kesesuaian Tim Peneliti: Minimal 1 Anggota Dosen &amp; 1 Anggota Mahasiswa.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Input Normal <span class="required">*</span></label>
+          <input type="text" class="form-input" value="Rancang Bangun Sistem Sensor IoT Pertanian" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Input Error Validasi <span class="required">*</span></label>
+          <input type="text" class="form-input is-error" placeholder="Masukkan judul lengkap proposal..." />
+          <span class="form-error">▲ Judul penelitian wajib diisi.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PALETTES = {
+      Primary: [['50','#E8EDFB'],['100','#B9C8F3'],['200','#97AEED'],['300','#6888E5'],['400','#4A71E0'],['500','#1D4ED8'],['600','#1A47C5'],['700','#153799'],['800','#102B77'],['900','#0C215B']],
+      Blue:    [['50','#E9EAEB'],['100','#B9BDC2'],['200','#989DA5'],['300','#68707C'],['400','#4B5462'],['500','#1E293B'],['600','#1B2536'],['700','#151D2A'],['800','#111720'],['900','#0D1119']],
+      Gray:    [['50','#F7F8F8'],['100','#E6E8EB'],['200','#D9DDE1'],['300','#C8CDD3'],['400','#BDC4CA'],['500','#ADB5BD'],['600','#9DA5AC'],['700','#7B8186'],['800','#5F6468'],['900','#494C4F']],
+      White:   [['50','#FFFFFF'],['100','#FFFFFF'],['200','#FFFFFF'],['300','#FFFFFF'],['400','#FFFFFF'],['500','#FFFFFF'],['600','#E8E8E8'],['700','#B5B5B5'],['800','#8C8C8C'],['900','#6B6B6B']],
+      Red:     [['50','#FEE6EC'],['100','#FAB0C3'],['200','#F88AA5'],['300','#F5547C'],['400','#F33363'],['500','#F0003C'],['600','#DA0037'],['700','#AA002B'],['800','#840021'],['900','#650019']],
+      Green:   [['50','#E8F2EC'],['100','#B6D8C3'],['200','#93C5A6'],['300','#62AA7D'],['400','#449964'],['500','#15803D'],['600','#137438'],['700','#0F5B2B'],['800','#0C4622'],['900','#09361A']]
+    };
+    const grid = document.getElementById('palette-grid');
+    Object.entries(PALETTES).forEach(([name, steps]) => {
+      const col = document.createElement('div');
+      col.className = 'sg-pal-col';
+      col.innerHTML = `<h3 class="sg-pal-title">${name}</h3>` + steps.map(([k, hex]) => `
+        <div class="sg-step">
+          <span class="sg-chip" style="background:${hex};"></span>
+          <span>${k}</span>
+          <span class="sg-hex">${hex}</span>
+        </div>
+      `).join('');
+      grid.appendChild(col);
+    });
+  </script>
+</body>
+</html>

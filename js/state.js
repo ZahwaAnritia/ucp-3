@@ -2,7 +2,7 @@
    STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE — LPPM PORTAL (D01 - D05)
    ========================================================================== */
 
-const STORAGE_KEY = 'lppm_ucp3_srs_aligned_v4';
+const STORAGE_KEY = 'lppm_ucp3_hifi_v5';
 
 const AppState = {
   route: 'pengajuan', // 'beranda' | 'pengajuan' | 'form' | 'penelitian' | 'laporan-akhir' | 'detail-status'
@@ -30,6 +30,17 @@ const AppState = {
   },
 
   init() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('reset') === '1') {
+      localStorage.removeItem(STORAGE_KEY);
+      this.resetData();
+      if (window.history && window.history.replaceState) {
+        const cleanUrl = window.location.pathname + window.location.hash;
+        window.history.replaceState({}, document.title, cleanUrl);
+      }
+      return;
+    }
+
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       try {

@@ -31,7 +31,7 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-/* ---------- Toast Notifications ---------- */
+/* ---------- Toast Notifications (Uniform Bottom-Right) ---------- */
 function showToast(title, desc, type = 'success') {
   const container = document.getElementById('toast-container');
   const toast = document.createElement('div');
@@ -39,7 +39,10 @@ function showToast(title, desc, type = 'success') {
   toast.innerHTML = `
     <div class="toast-icon">${type === 'danger' ? ICONS.alertCircle : ICONS.checkCircle}</div>
     <div class="toast-content">
-      <p class="toast-title">${escapeHtml(title)}</p>
+      <div class="toast-header-row">
+        <p class="toast-title">${escapeHtml(title)}</p>
+        <span class="toast-time">Baru saja</span>
+      </div>
       <p class="toast-desc">${escapeHtml(desc)}</p>
     </div>
     <button class="toast-close" aria-label="Tutup">${ICONS.close}</button>
@@ -94,7 +97,7 @@ function renderCurrentView() {
   } else if (AppState.route === 'pengajuan') {
     renderPengajuanProposal(root);
   } else if (AppState.route === 'form') {
-    if (!AppState.form) AppState.createFreshForm('wave-2');
+    if (!AppState.form) AppState.createFreshForm('wave-1');
     renderProposalForm(root);
   } else if (AppState.route === 'penelitian') {
     renderPenelitianSaya(root);
@@ -258,7 +261,7 @@ function renderPengajuanProposal(root) {
     <div class="section-header">
       <div class="section-title-group">
         <h2 class="section-title">Daftar Gelombang Pengajuan</h2>
-        <span class="badge badge-neutral">${WAVES.length} Gelombang</span>
+        <span class="badge badge-count">${WAVES.length} Gelombang</span>
       </div>
     </div>
 
@@ -267,7 +270,7 @@ function renderPengajuanProposal(root) {
     <div class="section-header" style="margin-top: 28px;">
       <div class="section-title-group">
         <h2 class="section-title">Draf Proposal Saya</h2>
-        <span class="badge badge-dark" id="draft-count-badge">${AppState.drafts.length} Draf</span>
+        <span class="badge badge-count" id="draft-count-badge">${AppState.drafts.length} Draf</span>
       </div>
       <div class="input-with-icon" style="width: 260px;">
         <span class="input-icon">${ICONS.search}</span>
@@ -353,7 +356,7 @@ function renderDraftsTable() {
       renderDraftsTable();
     });
     document.getElementById('btn-empty-draft-new')?.addEventListener('click', () => {
-      AppState.createFreshForm('wave-2');
+      AppState.createFreshForm('wave-1');
       navigate('form');
     });
     document.getElementById('btn-restore-drafts-sim')?.addEventListener('click', () => {
@@ -373,7 +376,7 @@ function renderDraftsTable() {
           <div style="font-weight:600; color:var(--blue-800);">${escapeHtml(d.waveShort)}</div>
           <div style="font-size:12px; color:var(--gray-700);">Skema ${escapeHtml(d.skemaShort)}</div>
         </td>
-        <td class="cell-nowrap"><span class="badge badge-info badge-rect">Langkah ${d.step} dari 3</span></td>
+        <td class="cell-nowrap" style="min-width:140px;"><span class="badge badge-neutral badge-rect">Langkah ${d.step} dari 3</span></td>
         <td class="cell-nowrap" style="color:var(--blue-400);">${escapeHtml(d.updatedAt)}</td>
         <td class="cell-actions">
           <div class="action-cell-group">
@@ -396,10 +399,10 @@ function renderDraftsTable() {
       <table class="data-table">
         <thead>
           <tr>
-            <th>Judul Proposal</th>
-            <th>Gelombang &amp; Skema</th>
-            <th>Progres</th>
-            <th>Terakhir Disimpan</th>
+            <th style="text-align:left;">Judul Proposal</th>
+            <th style="text-align:left;">Gelombang &amp; Skema</th>
+            <th style="text-align:left; min-width:140px;">Progres</th>
+            <th style="text-align:left;">Terakhir Disimpan</th>
             <th style="text-align:right;">Aksi</th>
           </tr>
         </thead>
@@ -750,13 +753,20 @@ function renderFormStep1(container) {
       <button class="btn btn-secondary" id="btn-form-cancel">Batal</button>
       <div class="form-actions-right">
         <button class="btn btn-secondary" id="btn-save-draft">Simpan Draf</button>
-        <button class="btn btn-primary" id="btn-step1-next">Selanjutnya →</button>
+        <button class="btn btn-primary" id="btn-step1-next" ${f.judul.trim() && f.deskripsi.trim() && wordCount <= 300 && teamCheck.isValid ? '' : 'disabled'}>Selanjutnya →</button>
       </div>
     </div>
   `;
 
   const judulEl = document.getElementById('input-judul');
   const descEl = document.getElementById('input-deskripsi');
+  const step1NextBtn = document.getElementById('btn-step1-next');
+
+  const syncStep1NextState = () => {
+    const wc = countWords(f.deskripsi);
+    const tc = evaluateTeamCompliance(f.team);
+    step1NextBtn.disabled = !(f.judul.trim() && f.deskripsi.trim() && wc <= 300 && tc.isValid);
+  };
 
   judulEl.addEventListener('input', (e) => {
     f.judul = e.target.value;
@@ -765,6 +775,7 @@ function renderFormStep1(container) {
       judulEl.classList.remove('is-error');
       document.getElementById('err-judul').innerHTML = '';
     }
+    syncStep1NextState();
   });
 
   document.getElementById('input-skema').addEventListener('change', (e) => { f.skema = e.target.value; });
@@ -781,6 +792,7 @@ function renderFormStep1(container) {
       descEl.classList.remove('is-error');
       document.getElementById('err-deskripsi').innerHTML = '';
     }
+    syncStep1NextState();
   });
 
   document.getElementById('btn-open-add-member').addEventListener('click', openAddMemberModal);
@@ -978,13 +990,13 @@ function renderFormStep2(container) {
       <div class="form-row-2">
         <div class="form-group" style="margin-bottom:0;">
           <label class="form-label" for="input-hr">Dana Honorarium (HR) <span class="required">*</span></label>
-          <input type="text" inputmode="numeric" id="input-hr" class="form-input" placeholder="Rp 0" value="${f.danaHR > 0 ? formatRupiah(f.danaHR) : ''}" />
+          <input type="text" inputmode="numeric" id="input-hr" class="form-input" placeholder="Rp 0" value="${formatRupiah(f.danaHR)}" />
           <div id="hr-feedback"></div>
         </div>
 
         <div class="form-group" style="margin-bottom:0;">
           <label class="form-label" for="input-nonhr">Dana Non-HR (Operasional &amp; Bahan) <span class="required">*</span></label>
-          <input type="text" inputmode="numeric" id="input-nonhr" class="form-input" placeholder="Rp 0" value="${f.danaNonHR > 0 ? formatRupiah(f.danaNonHR) : ''}" />
+          <input type="text" inputmode="numeric" id="input-nonhr" class="form-input" placeholder="Rp 0" value="${formatRupiah(f.danaNonHR)}" />
           <div id="nonhr-feedback"></div>
         </div>
       </div>
@@ -1027,7 +1039,7 @@ function renderFormStep2(container) {
       box.className = 'budget-summary-box';
       hrFb.innerHTML = `<span class="form-helper">Maksimal 30% dari total usulan</span>`;
       nonHrFb.innerHTML = `<span class="form-helper">Minimal 70% dari total usulan</span>`;
-      badgeSlot.innerHTML = `<span class="badge badge-neutral">Belum diisi</span>`;
+      badgeSlot.innerHTML = `<span class="badge badge-neutral">Belum Diisi</span>`;
       nextBtn.disabled = true;
       lastLoggedInvalid = false;
     } else if (res.isValid) {
@@ -1064,17 +1076,20 @@ function renderFormStep2(container) {
     }
   };
 
+  hrInput.addEventListener('focus', (e) => { if (f.danaHR === 0) e.target.select(); });
+  nonHrInput.addEventListener('focus', (e) => { if (f.danaNonHR === 0) e.target.select(); });
+
   hrInput.addEventListener('input', (e) => {
     const val = parseRupiah(e.target.value);
     f.danaHR = val;
-    e.target.value = val > 0 ? formatRupiah(val) : '';
+    e.target.value = formatRupiah(val);
     updateBudgetUI();
   });
 
   nonHrInput.addEventListener('input', (e) => {
     const val = parseRupiah(e.target.value);
     f.danaNonHR = val;
-    e.target.value = val > 0 ? formatRupiah(val) : '';
+    e.target.value = formatRupiah(val);
     updateBudgetUI();
   });
 
@@ -1105,8 +1120,10 @@ function renderFormStep3(container) {
     dropzoneInner = `
       <div class="upload-empty" id="upload-trigger-area">
         <div style="color:var(--primary-500); margin-bottom:8px;">${ICONS.upload}</div>
-        <div style="font-weight:700; color:var(--blue-800); margin-bottom:4px;">Klik untuk memilih berkas proposal atau seret file ke sini</div>
-        <div class="form-helper">Format .PDF, maksimal 10 MB</div>
+        <div style="font-weight:600; color:var(--blue-800); margin-bottom:4px;">
+          Tarik berkas PDF Proposal ke sini atau <span style="color:var(--primary-500); text-decoration:underline;">Pilih Berkas</span>
+        </div>
+        <div class="form-helper">Format .PDF, Maksimal 10 MB</div>
       </div>
     `;
   } else if (file.valid) {
@@ -1136,18 +1153,20 @@ function renderFormStep3(container) {
         : `Format berkas .${escapeHtml(file.ext || 'LAINNYA')} tidak didukung. Harap unggah ulang berkas dalam format .PDF (maksimal 10 MB).`;
 
     dropzoneInner = `
-      <div class="upload-file-row">
-        <div class="upload-file-info">
-          <div class="file-icon-box" style="color:var(--red-600); border-color:var(--red-200);">${ICONS.fileText}</div>
-          <div>
-            <span style="font-weight:700; color:var(--blue-800);">${escapeHtml(file.name)}</span>
-            <span style="color:var(--gray-700); margin-left:4px;">(${formatFileSize(file.size)})</span>
+      <div class="upload-file-card is-error">
+        <div class="upload-file-row">
+          <div class="upload-file-info">
+            <div class="file-icon-box" style="color:var(--red-600); border-color:var(--red-200);">${ICONS.fileText}</div>
+            <div>
+              <span style="font-weight:700; color:var(--blue-800);">${escapeHtml(file.name)}</span>
+              <span style="color:var(--gray-700); margin-left:4px;">(${formatFileSize(file.size)})</span>
+            </div>
+            <span class="badge badge-danger-solid">${ICONS.alertTriangle} ${badgeLabel}</span>
           </div>
-          <span class="badge badge-danger-solid">${ICONS.alertTriangle} ${badgeLabel}</span>
-        </div>
-        <div class="upload-actions">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-replace-file">Ganti Berkas</button>
-          <button type="button" class="btn btn-danger-ghost btn-icon" id="btn-delete-file" title="Hapus Berkas">${ICONS.trash}</button>
+          <div class="upload-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-replace-file">Ganti Berkas</button>
+            <button type="button" class="btn btn-danger-ghost btn-icon" id="btn-delete-file" title="Hapus Berkas">${ICONS.trash}</button>
+          </div>
         </div>
       </div>
     `;
@@ -1195,8 +1214,8 @@ function renderFormStep3(container) {
 
         <input type="file" id="hidden-file-input" style="display:none;" />
         <div class="${dropzoneClass}" id="upload-dropzone">${dropzoneInner}</div>
+        ${file ? `<div class="upload-zone-caption">Format .PDF, Maksimal 10 MB</div>` : ''}
         ${fileErrorHtml}
-        ${!fileErrorHtml ? `<div class="form-helper" style="margin-top:10px;">Format .PDF, maksimal 10 MB</div>` : ''}
 
         <div class="sample-chips" style="margin-top:14px;">
           <span class="form-helper">Simulasi cepat:</span>
@@ -1312,7 +1331,7 @@ function openConfirmSubmitModal() {
 
 /* ---------- Modal D01-11: Error Gelombang Telah Ditutup ---------- */
 function openWaveClosedErrorModal() {
-  const waveShort = AppState.form?.waveShort || 'Gelombang 2';
+  const waveShort = AppState.form?.waveShort || 'Gelombang 1';
   const deadline = AppState.form?.waveDeadlineLong || '31 Maret 2026';
   TestingTracker.logError();
 
@@ -1364,10 +1383,19 @@ function countWords(text) {
    ========================================================================== */
 function getStatusBadgeClass(status) {
   if (status === 'Diajukan' || status === 'Dalam Review') return 'badge-info';
-  if (status === 'Diterima' || status === 'Selesai Tuntas') return 'badge-success';
-  if (status === 'Berjalan') return 'badge-warning';
-  if (status === 'Ditolak' || status === 'Tidak Selesai' || status === 'Selesai Tidak Tuntas') return 'badge-danger';
+  if (status === 'Proposal Diterima') return 'badge-success';
+  if (status === 'Selesai') return 'badge-success-strong';
+  if (status === 'Sedang Berjalan') return 'badge-warning';
+  if (status === 'Selesai Tidak Tuntas') return 'badge-warning-strong';
+  if (status === 'Proposal Ditolak' || status === 'Tidak Selesai') return 'badge-danger';
   return 'badge-neutral';
+}
+
+function renderStatusBadgeHtml(status) {
+  if (status === 'Selesai Tidak Tuntas') {
+    return `<span class="badge badge-warning-strong">${ICONS.alertTriangle} ${escapeHtml(status)}</span>`;
+  }
+  return `<span class="badge badge-dot ${getStatusBadgeClass(status)}">${escapeHtml(status)}</span>`;
 }
 
 function renderPenelitianSaya(root) {
@@ -1426,7 +1454,7 @@ function renderPenelitianSaya(root) {
       <div>
         <div class="page-title-row">
           <h1 class="page-title">Penelitian Saya</h1>
-          <span class="badge badge-dark" id="prop-count-badge">${AppState.proposals.length} Proyek</span>
+          <span class="badge badge-count" id="prop-count-badge">${AppState.proposals.length} Proyek</span>
         </div>
         <p class="page-subtitle">Daftar usulan, proyek penelitian aktif, dan riwayat penelitian selesai dalam siklus hibah LPPM UTBJ.</p>
       </div>
@@ -1460,10 +1488,10 @@ function renderPenelitianSaya(root) {
         <option value="">Semua Status</option>
         <option value="Diajukan" ${AppState.propFilterStatus === 'Diajukan' ? 'selected' : ''}>Diajukan</option>
         <option value="Dalam Review" ${AppState.propFilterStatus === 'Dalam Review' ? 'selected' : ''}>Dalam Review</option>
-        <option value="Diterima" ${AppState.propFilterStatus === 'Diterima' ? 'selected' : ''}>Diterima</option>
-        <option value="Ditolak" ${AppState.propFilterStatus === 'Ditolak' ? 'selected' : ''}>Ditolak</option>
-        <option value="Berjalan" ${AppState.propFilterStatus === 'Berjalan' ? 'selected' : ''}>Berjalan</option>
-        <option value="Selesai Tuntas" ${AppState.propFilterStatus === 'Selesai Tuntas' ? 'selected' : ''}>Selesai Tuntas</option>
+        <option value="Proposal Diterima" ${AppState.propFilterStatus === 'Proposal Diterima' ? 'selected' : ''}>Proposal Diterima</option>
+        <option value="Sedang Berjalan" ${AppState.propFilterStatus === 'Sedang Berjalan' ? 'selected' : ''}>Sedang Berjalan</option>
+        <option value="Proposal Ditolak" ${AppState.propFilterStatus === 'Proposal Ditolak' ? 'selected' : ''}>Proposal Ditolak</option>
+        <option value="Selesai" ${AppState.propFilterStatus === 'Selesai' ? 'selected' : ''}>Selesai</option>
         <option value="Selesai Tidak Tuntas" ${AppState.propFilterStatus === 'Selesai Tidak Tuntas' ? 'selected' : ''}>Selesai Tidak Tuntas</option>
         <option value="Tidak Selesai" ${AppState.propFilterStatus === 'Tidak Selesai' ? 'selected' : ''}>Tidak Selesai</option>
       </select>
@@ -1513,7 +1541,7 @@ function renderProposalsTable() {
 
   if (countBadge) countBadge.textContent = `${filtered.length} Proyek`;
 
-  const perPage = 6;
+  const perPage = 10;
   const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
   if (AppState.propPage > totalPages) AppState.propPage = totalPages;
 
@@ -1558,13 +1586,10 @@ function renderProposalsTable() {
 
   const rowsHtml = pageItems
     .map((p) => {
-      const stProp = p.statusProposal || (['Diajukan', 'Dalam Review', 'Diterima', 'Ditolak'].includes(p.status) ? p.status : 'Diterima');
-      const stPen = p.statusPenelitian !== undefined ? p.statusPenelitian : (['Berjalan', 'Selesai Tuntas', 'Selesai Tidak Tuntas', 'Tidak Selesai'].includes(p.status) ? p.status : null);
-
       let extraActions = '';
       if (p.tahapan === 'Surat Kesanggupan') {
         extraActions = `
-          <button class="btn btn-secondary btn-sm btn-dl-stage-tpl" data-doc="Surat_Kesanggupan"> ${ICONS.download} Template</button>
+          <button class="btn btn-secondary btn-sm btn-dl-stage-tpl" data-doc="Surat_Kesanggupan">${ICONS.download} Template</button>
           <button class="btn btn-primary btn-sm btn-open-d02" data-prop-id="${p.id}">Unggah Kesanggupan</button>
         `;
       } else if (p.tahapan === 'Laporan Kemajuan') {
@@ -1572,28 +1597,21 @@ function renderProposalsTable() {
           <button class="btn btn-secondary btn-sm btn-dl-stage-tpl" data-doc="Laporan_Kemajuan">${ICONS.download} Template</button>
           <button class="btn btn-primary btn-sm btn-open-d03" data-prop-id="${p.id}">Unggah Laporan Kemajuan</button>
         `;
-      } else if (p.tahapan === 'Laporan Akhir' && p.status !== 'Selesai Tuntas') {
+      } else if (p.tahapan === 'Laporan Akhir' && p.status !== 'Selesai' && p.status !== 'Selesai Tidak Tuntas') {
         extraActions = `
           <button class="btn btn-secondary btn-sm btn-dl-stage-tpl" data-doc="Laporan_Akhir">${ICONS.download} Template</button>
           <button class="btn btn-primary btn-sm btn-open-d04" data-prop-id="${p.id}">Unggah Laporan Akhir</button>
         `;
-      } else if (p.tahapan === 'Laporan Akhir' && p.status === 'Selesai Tuntas') {
-        extraActions = `<span class="badge badge-success">✓ Laporan Akhir Terkirim</span>`;
+      } else if (p.tahapan === 'Laporan Akhir' && p.status === 'Selesai') {
+        extraActions = `<span class="badge-sent-outline">${ICONS.check} Laporan Akhir Terkirim</span>`;
       }
 
       return `
         <tr>
-          <td style="font-weight:700; min-width:210px; max-width:290px;">${escapeHtml(p.judul)}</td>
-          <td class="cell-nowrap"><span class="badge badge-neutral badge-rect">${escapeHtml(p.skemaShort)}</span></td>
+          <td style="font-weight:700; min-width:220px; max-width:300px;">${escapeHtml(p.judul)}</td>
+          <td class="cell-nowrap"><span class="badge badge-skema">${escapeHtml(p.skemaShort)}</span></td>
           <td class="cell-nowrap" style="color:var(--blue-400);">${escapeHtml(p.tahapan)}</td>
-          <td class="cell-nowrap"><span class="badge badge-dot ${getStatusBadgeClass(stProp)}">${escapeHtml(stProp)}</span></td>
-          <td class="cell-nowrap">
-            ${
-              stPen
-                ? `<span class="badge badge-dot ${getStatusBadgeClass(stPen)}">${escapeHtml(stPen)}</span>`
-                : `<span style="color:var(--gray-600); font-size:12px;">—</span>`
-            }
-          </td>
+          <td class="cell-nowrap">${renderStatusBadgeHtml(p.status)}</td>
           <td class="cell-actions">
             <div class="action-cell-group">
               ${extraActions}
@@ -1615,11 +1633,10 @@ function renderProposalsTable() {
       <table class="data-table">
         <thead>
           <tr>
-            <th>Judul Penelitian</th>
-            <th>Skema</th>
-            <th>Tahapan</th>
-            <th>Status Proposal</th>
-            <th>Status Penelitian</th>
+            <th style="text-align:left;">Judul Penelitian</th>
+            <th style="text-align:left;">Skema</th>
+            <th style="text-align:left;">Tahapan</th>
+            <th style="text-align:left;">Status</th>
             <th style="text-align:right;">Aksi</th>
           </tr>
         </thead>

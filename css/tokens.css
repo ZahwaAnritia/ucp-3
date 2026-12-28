@@ -76,8 +76,20 @@
   --green-800: #0C4622;
   --green-900: #09361A;
 
+  /* Warning / Amber Scale (Yellow) */
+  --warning-50:  #FFFBEB;
+  --warning-100: #FEF3C7;
+  --warning-200: #FDE68A;
+  --warning-300: #FCD34D;
+  --warning-400: #FBBF24;
+  --warning-500: #F59E0B;
+  --warning-600: #D97706;
+  --warning-700: #B45309;
+  --warning-800: #92400E;
+  --warning-900: #78350F;
+
   /* Semantic Aliases (Synced identically with Figma Hi-Fi) */
-  --color-bg-app:        var(--white-500);
+  --color-bg-app:        #EEF1F5;
   --color-bg-sidebar:    var(--primary-900);
   --color-bg-surface:    var(--white-500);
   --color-bg-subtle:     var(--gray-50);
@@ -102,10 +114,10 @@
   --color-danger-text:    var(--red-700);
   --color-danger-solid:   var(--red-500);
 
-  --color-warning-bg:     #FFF7ED;
-  --color-warning-border: #FDBA74;
-  --color-warning-text:   #9A3412;
-  --color-warning-solid:  #EA580C;
+  --color-warning-bg:     var(--warning-100);
+  --color-warning-border: var(--warning-200);
+  --color-warning-text:   var(--warning-800);
+  --color-warning-solid:  var(--warning-600);
 
   --color-info-bg:        var(--primary-50);
   --color-info-border:    var(--primary-100);

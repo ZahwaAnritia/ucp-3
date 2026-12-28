@@ -15,9 +15,9 @@ function openUploadDocModal(propId, mode) {
     ? 'Tarik berkas PDF surat bertanda tangan ke sini atau'
     : 'Tarik berkas PDF Laporan Kemajuan ke sini atau';
   const submitLabel = isD02 ? 'Kirim Surat Pernyataan' : 'Kirim Laporan Kemajuan';
-  const validSimName = isD02 ? 'Surat_Kesanggupan_Budi.pdf' : 'Laporan_Kemajuan_Kopi_Budi.pdf';
+  const validSimName = isD02 ? 'Surat_Kesanggupan_Budi.pdf' : 'Laporan_Kemajuan_Penelitian_2026.pdf';
   const validSimSize = isD02 ? 1258291 : 2516582; // 1.2 MB / 2.4 MB
-  const errorSimName = isD02 ? 'Surat_Kesanggupan_Scan.jpg' : 'Laporan_Kemajuan_Kopi_Budi.docx';
+  const errorSimName = isD02 ? 'Surat_Kesanggupan_Scan.jpg' : 'Laporan_Kemajuan_Penelitian_2026.docx';
   const errorSimSize = isD02 ? 7549747 : 15204352; // 7.2 MB / 14.5 MB
 
   let currentFile = null;
@@ -49,26 +49,59 @@ function openUploadDocModal(propId, mode) {
     const isValid = Boolean(currentFile && currentFile.valid);
     const isInvalid = Boolean(currentFile && !currentFile.valid);
 
-    let fileRowHtml = '';
-    if (currentFile) {
-      fileRowHtml = `
-        <div style="background:var(--white-500); border:1px solid ${isInvalid ? 'var(--red-200)' : 'var(--green-200)'}; border-radius:var(--radius-md); padding:12px 14px; margin-bottom:14px;">
+    let dropzoneInner = '';
+    if (!currentFile) {
+      dropzoneInner = `
+        <div class="upload-empty" id="doc-browse-trigger">
+          <div style="color:var(--primary-500); margin-bottom:8px;">${ICONS.upload}</div>
+          <div style="font-size:13px; color:var(--blue-600);">
+            ${dropHint} <strong style="color:var(--primary-500); text-decoration:underline;">Pilih Berkas</strong>
+          </div>
+          <div class="form-helper" style="margin-top:4px;">Format .PDF, Maksimal ${maxMB} MB</div>
+        </div>
+      `;
+    } else if (isValid) {
+      dropzoneInner = `
+        <div class="upload-file-card is-valid">
           <div class="upload-file-row">
             <div class="upload-file-info">
-              <div class="file-icon-box" style="${isInvalid ? 'color:var(--red-600); border-color:var(--red-200);' : 'color:var(--green-600); border-color:var(--green-200);'}">
+              <div class="file-icon-box" style="color:var(--green-600); border-color:var(--green-200);">
+                ${ICONS.fileText}
+              </div>
+              <div>
+                <div style="font-weight:700; color:var(--blue-800); display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span>${escapeHtml(currentFile.name)}</span>
+                  <span class="badge badge-success">${ICONS.checkCircle} Siap Dikirim</span>
+                </div>
+                <div class="form-helper" style="margin-top:2px;">${formatFileSize(currentFile.size)}</div>
+              </div>
+            </div>
+            <div class="upload-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="doc-btn-replace">Ganti</button>
+              <button type="button" class="btn btn-danger-ghost btn-icon" id="doc-btn-del" title="Hapus Berkas">${ICONS.trash}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      dropzoneInner = `
+        <div class="upload-file-card is-error">
+          <div class="upload-file-row">
+            <div class="upload-file-info">
+              <div class="file-icon-box" style="color:var(--red-600); border-color:var(--red-200);">
                 ${ICONS.fileText}
               </div>
               <div>
                 <div style="font-weight:700; color:var(--blue-800);">${escapeHtml(currentFile.name)}</div>
-                <div style="font-size:12px; display:flex; align-items:center; gap:6px; margin-top:2px; color:${isInvalid ? 'var(--red-600)' : 'var(--green-700)'}; font-weight:600;">
+                <div style="font-size:12px; display:flex; align-items:center; gap:6px; margin-top:2px; color:var(--red-600); font-weight:600;">
                   <span>${formatFileSize(currentFile.size)}</span> •
-                  ${isValid ? `${ICONS.checkCircle} Siap Dikirim` : `${ICONS.alertTriangle} ${escapeHtml(currentFile.errorLabel)}`}
+                  <span>${ICONS.alertTriangle} ${escapeHtml(currentFile.errorLabel)}</span>
                 </div>
               </div>
             </div>
             <div class="upload-actions">
               <button type="button" class="btn btn-secondary btn-sm" id="doc-btn-replace">Ganti</button>
-              <button type="button" class="btn btn-danger-ghost btn-icon" id="doc-btn-del" title="Hapus">${ICONS.trash}</button>
+              <button type="button" class="btn btn-danger-ghost btn-icon" id="doc-btn-del" title="Hapus Berkas">${ICONS.trash}</button>
             </div>
           </div>
         </div>
@@ -87,20 +120,14 @@ function openUploadDocModal(propId, mode) {
         <div class="card-subtle" style="margin-bottom:16px;">
           <div class="t-overline" style="color:var(--gray-700); margin-bottom:4px;">JUDUL PENELITIAN</div>
           <div style="font-weight:700; color:var(--blue-800); margin-bottom:8px;">${escapeHtml(prop.judul)}</div>
-          <span class="badge badge-info">Skema ${escapeHtml(prop.skemaShort)}</span>
+          <span class="badge badge-skema">Skema ${escapeHtml(prop.skemaShort)}</span>
         </div>
 
         <input type="file" id="doc-file-input" style="display:none;" />
         <div class="upload-zone ${isValid ? 'is-valid' : isInvalid ? 'is-error' : ''}" id="doc-dropzone">
-          ${fileRowHtml}
-          <div style="text-align:center; cursor:pointer; padding:${currentFile ? '4px 0' : '14px 0'};" id="doc-browse-trigger">
-            ${!currentFile ? `<div style="color:var(--primary-500); margin-bottom:8px;">${ICONS.upload}</div>` : ''}
-            <div style="font-size:13px; color:var(--blue-600);">
-              ${dropHint} <strong style="color:var(--primary-500); text-decoration:underline;">Pilih Berkas</strong>
-            </div>
-            <div class="form-helper" style="margin-top:4px;">Format .PDF, Maksimal ${maxMB} MB</div>
-          </div>
+          ${dropzoneInner}
         </div>
+        ${currentFile ? `<div class="upload-zone-caption">Format .PDF, Maksimal ${maxMB} MB</div>` : ''}
 
         ${
           isInvalid
@@ -109,7 +136,7 @@ function openUploadDocModal(propId, mode) {
             <div class="t-overline" style="color:var(--blue-500); margin-bottom:6px;">KETENTUAN DOKUMEN WAJIB:</div>
             <div style="display:flex; gap:24px; flex-wrap:wrap; font-size:12px; color:var(--blue-600);">
               <span>• Ekstensi file resmi: <strong>.PDF</strong></span>
-              <span>• Batas kapasitas maks. <strong>${maxMB}.0 MB</strong></span>
+              <span>• Batas kapasitas maks. <strong>${maxMB} MB</strong></span>
             </div>
           </div>
           <div class="alert-banner alert-banner-danger" style="margin-top:12px; margin-bottom:0;">
@@ -141,7 +168,7 @@ function openUploadDocModal(propId, mode) {
 
     document.getElementById('modal-close-x').addEventListener('click', closeModal);
     document.getElementById('modal-cancel').addEventListener('click', closeModal);
-    document.getElementById('doc-browse-trigger').addEventListener('click', () => fileInput.click());
+    document.getElementById('doc-browse-trigger')?.addEventListener('click', () => fileInput.click());
     document.getElementById('doc-btn-replace')?.addEventListener('click', () => fileInput.click());
     document.getElementById('doc-btn-del')?.addEventListener('click', () => {
       currentFile = null;
@@ -187,15 +214,15 @@ function openUploadDocModal(propId, mode) {
         if (isD02) {
           p.kesanggupanFile = { name: currentFile.name, size: currentFile.size };
           p.tahapan = 'Laporan Kemajuan';
-          p.statusProposal = 'Diterima';
-          p.statusPenelitian = 'Berjalan';
-          p.status = 'Berjalan';
+          p.statusProposal = 'Proposal Diterima';
+          p.statusPenelitian = 'Sedang Berjalan';
+          p.status = 'Sedang Berjalan';
         } else {
           p.kemajuanFile = { name: currentFile.name, size: currentFile.size };
           p.tahapan = 'Laporan Akhir';
-          p.statusProposal = 'Diterima';
-          p.statusPenelitian = 'Berjalan';
-          p.status = 'Berjalan';
+          p.statusProposal = 'Proposal Diterima';
+          p.statusPenelitian = 'Sedang Berjalan';
+          p.status = 'Sedang Berjalan';
         }
       });
       closeModal();

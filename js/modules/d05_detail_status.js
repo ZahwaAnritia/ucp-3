@@ -38,7 +38,7 @@ function renderDetailStatusView(root) {
         </div>
         <div class="form-helper">
           Kendala koneksi berlanjut lebih dari 5 menit?<br/>
-          <strong>Hubungi Helpdesk LPPM via WhatsApp • (021) 789-UTBJ</strong>
+          <strong>Hubungi Helpdesk LPPM via WhatsApp • (022) 789-UTBJ</strong>
         </div>
       </div>
     `;
@@ -62,37 +62,37 @@ function renderDetailStatusView(root) {
   }
 
   const st = p.status;
-  const stProp = p.statusProposal || (['Diajukan', 'Dalam Review', 'Diterima', 'Ditolak'].includes(st) ? st : 'Diterima');
-  const stPen = p.statusPenelitian !== undefined ? p.statusPenelitian : (['Berjalan', 'Selesai Tuntas', 'Selesai Tidak Tuntas', 'Tidak Selesai'].includes(st) ? st : null);
-  const isDangerStatus = st === 'Ditolak' || st === 'Tidak Selesai' || st === 'Selesai Tidak Tuntas';
-  const isSuccessStatus = st === 'Diterima' || st === 'Berjalan' || st === 'Selesai Tuntas';
+  const stProp = p.statusProposal || (['Diajukan', 'Dalam Review', 'Proposal Diterima', 'Proposal Ditolak'].includes(st) ? st : 'Proposal Diterima');
+  const stPen = p.statusPenelitian !== undefined ? p.statusPenelitian : (['Sedang Berjalan', 'Selesai', 'Selesai Tidak Tuntas', 'Tidak Selesai'].includes(st) ? st : null);
+  const isDangerStatus = st === 'Proposal Ditolak' || st === 'Tidak Selesai' || st === 'Selesai Tidak Tuntas';
+  const isSuccessStatus = st === 'Proposal Diterima' || st === 'Sedang Berjalan' || st === 'Selesai';
   const bannerClass = isDangerStatus ? 'is-danger' : isSuccessStatus ? 'is-success' : '';
 
   // Build 3-step timeline nodes based on exact SRS & D05 screens
   let nodes = [];
   if (st === 'Diajukan') {
     nodes = [
-      { state: 'is-active', icon: ICONS.check, step: 'TAHAP 1', title: 'Diajukan', sub: p.submittedAt, badge: '<span class="badge badge-primary">Menunggu Penugasan Reviewer</span>' },
+      { state: 'is-active', icon: ICONS.check, step: 'TAHAP 1', title: 'Diajukan', sub: p.submittedAt, badge: '<span class="badge badge-info">Menunggu Penugasan Reviewer</span>' },
       { state: '', icon: ICONS.search, step: 'TAHAP 2', title: 'Dalam Review', sub: 'Menunggu proses penilaian Reviewer LPPM', badge: '' },
-      { state: '', icon: ICONS.lock, step: 'TAHAP 3', title: 'Keputusan Seleksi', sub: 'Menunggu hasil evaluasi (Diterima / Ditolak)', badge: '' }
+      { state: '', icon: ICONS.lock, step: 'TAHAP 3', title: 'Keputusan Seleksi', sub: 'Menunggu hasil evaluasi (Proposal Diterima / Proposal Ditolak)', badge: '' }
     ];
   } else if (st === 'Dalam Review') {
     nodes = [
       { state: 'is-done', icon: ICONS.check, step: 'TAHAP 1', title: 'Diajukan', sub: p.submittedAt, badge: '' },
-      { state: 'is-active', icon: ICONS.search, step: 'TAHAP 2', title: 'Dalam Review', sub: 'Proposal sedang ditinjau oleh Reviewer', badge: '<span class="badge badge-primary">Sedang Berlangsung</span>' },
-      { state: '', icon: ICONS.lock, step: 'TAHAP 3', title: 'Keputusan Seleksi', sub: 'Menunggu hasil evaluasi (Diterima / Ditolak)', badge: '' }
+      { state: 'is-active', icon: ICONS.search, step: 'TAHAP 2', title: 'Dalam Review', sub: 'Proposal sedang ditinjau oleh Reviewer', badge: '<span class="badge badge-info">Sedang Berlangsung</span>' },
+      { state: '', icon: ICONS.lock, step: 'TAHAP 3', title: 'Keputusan Seleksi', sub: 'Menunggu hasil evaluasi (Proposal Diterima / Proposal Ditolak)', badge: '' }
     ];
-  } else if (st === 'Ditolak') {
+  } else if (st === 'Proposal Ditolak') {
     nodes = [
       { state: 'is-done', icon: ICONS.check, step: 'TAHAP 1', title: 'Proposal Diajukan', sub: `${p.submittedAt} • Lengkap & Memenuhi Syarat Administrasi`, badge: '' },
       { state: 'is-done', icon: ICONS.check, step: 'TAHAP 2', title: 'Dalam Review', sub: 'Selesai ditinjau Dewan Reviewer LPPM', badge: '' },
-      { state: 'is-danger', icon: ICONS.close, step: 'TAHAP 3', title: '', sub: `Pengumuman: ${p.reviewerDate || '05 Okt 2026'}`, badge: '<span class="badge badge-danger-solid">● Ditolak / Tidak Lolos</span>' }
+      { state: 'is-danger', icon: ICONS.close, step: 'TAHAP 3', title: '', sub: `Pengumuman: ${p.reviewerDate || '05 Okt 2026'}`, badge: '<span class="badge badge-danger-solid">● Proposal Ditolak</span>' }
     ];
   } else if (st === 'Selesai Tidak Tuntas') {
     nodes = [
       { state: 'is-done', icon: ICONS.check, step: '', title: 'Proposal Diterima', sub: 'Tahap 1 selesai', badge: '' },
       { state: 'is-done', icon: ICONS.check, step: '', title: 'Surat Kesanggupan & Laporan Kemajuan', sub: 'Tahap 2 selesai', badge: '' },
-      { state: 'is-danger', icon: ICONS.alertCircle, step: '', title: 'Evaluasi Akhir', sub: '', badge: '<span class="badge badge-danger-solid">▲ Selesai Tidak Tuntas</span>' }
+      { state: 'is-danger', icon: ICONS.alertTriangle, step: '', title: 'Evaluasi Akhir', sub: '', badge: '<span class="badge badge-warning-strong">▲ Selesai Tidak Tuntas</span>' }
     ];
   } else if (st === 'Tidak Selesai') {
     nodes = [
@@ -101,11 +101,11 @@ function renderDetailStatusView(root) {
       { state: 'is-danger', icon: ICONS.alertCircle, step: '', title: 'Evaluasi Akhir', sub: '', badge: '<span class="badge badge-danger-solid">! Tidak Selesai</span>' }
     ];
   } else {
-    // Diterima / Sedang Berjalan / Selesai
+    // Proposal Diterima / Sedang Berjalan / Selesai
     nodes = [
       { state: 'is-done', icon: ICONS.check, step: 'TAHAP 1', title: 'Proposal Diajukan', sub: `${p.submittedAt} • Lengkap & Memenuhi Syarat`, badge: '' },
       { state: 'is-done', icon: ICONS.check, step: 'TAHAP 2', title: 'Dalam Review', sub: 'Selesai ditinjau Dewan Reviewer LPPM', badge: '' },
-      { state: 'is-active', icon: ICONS.check, step: 'TAHAP 3', title: '', sub: `Pengumuman: ${p.reviewerDate || '05 Okt 2026'}`, badge: '<span class="badge badge-success-solid">● Diterima / Lolos Pendanaan</span>' }
+      { state: 'is-active', icon: ICONS.check, step: 'TAHAP 3', title: '', sub: `Pengumuman: ${p.reviewerDate || '05 Okt 2026'}`, badge: '<span class="badge badge-success-solid">● Proposal Diterima / Lolos Pendanaan</span>' }
     ];
   }
 
@@ -160,7 +160,7 @@ function renderDetailStatusView(root) {
         </div>
       </div>
     `;
-  } else if (st === 'Ditolak') {
+  } else if (st === 'Proposal Ditolak') {
     leftCardHtml = `
       <div class="card">
         <h2 class="card-title">Status Penelitian</h2>
@@ -175,7 +175,7 @@ function renderDetailStatusView(root) {
       </div>
     `;
   } else {
-    const pelLabel = st === 'Selesai Tuntas' ? '● Selesai Tuntas' : st === 'Berjalan' ? '● Berjalan' : 'Menunggu Surat Kesanggupan';
+    const pelLabel = st === 'Selesai' ? '● Selesai' : st === 'Sedang Berjalan' ? '● Sedang Berjalan' : 'Menunggu Surat Kesanggupan';
     leftCardHtml = `
       <div class="card">
         <h2 class="card-title">Status Penelitian</h2>
@@ -189,7 +189,7 @@ function renderDetailStatusView(root) {
         </div>
         <div class="checklist-row">
           <div>
-            <div style="font-weight:600;">Tahap Berjalan: ${escapeHtml(p.tahapan)}</div>
+            <div style="font-weight:600;">${st === 'Selesai' ? 'Tahap Saat Ini' : 'Tahap Berjalan'}: ${escapeHtml(p.tahapan)}</div>
             <div class="form-helper">Kelola dokumen melalui menu Penelitian Saya.</div>
           </div>
         </div>
@@ -232,7 +232,7 @@ function renderDetailStatusView(root) {
     <div class="status-banner-card ${bannerClass}">
       <div>
         <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-          <span class="badge badge-info">Skema Penelitian: ${escapeHtml(p.skemaShort)}</span>
+          <span class="badge badge-skema">Skema Penelitian: ${escapeHtml(p.skemaShort)}</span>
           <span class="form-helper">• Tahun ${escapeHtml(p.tahun)}</span>
         </div>
         <h2 style="margin:0 0 6px; font-size:20px; font-weight:700; color:var(--blue-800);">${escapeHtml(p.judul)}</h2>
@@ -241,16 +241,16 @@ function renderDetailStatusView(root) {
       <div style="display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap;">
         <div style="text-align:right;">
           <div class="t-overline" style="color:var(--gray-700); margin-bottom:6px;">STATUS PROPOSAL</div>
-          <span class="badge badge-dot ${getStatusBadgeClass(stProp)}">${escapeHtml(stProp)}</span>
+          ${renderStatusBadgeHtml(stProp)}
         </div>
         ${
-          stProp === 'Diterima'
+          stProp === 'Proposal Diterima'
             ? `
           <div style="text-align:right; padding-left:18px; border-left:1px solid var(--gray-200);">
             <div class="t-overline" style="color:var(--gray-700); margin-bottom:6px;">STATUS PENELITIAN</div>
             ${
               stPen
-                ? `<span class="badge badge-dot ${getStatusBadgeClass(stPen)}">${escapeHtml(stPen)}</span>`
+                ? renderStatusBadgeHtml(stPen)
                 : `<span class="badge badge-neutral">Menunggu Kesanggupan</span>`
             }
           </div>
@@ -263,7 +263,7 @@ function renderDetailStatusView(root) {
     <div class="timeline-card">
       <div class="timeline-header">
         <span>Tahapan Seleksi &amp; Pelaksanaan Proposal</span>
-        <span class="form-helper">Batas Validasi: TA 2026 Ganjil</span>
+        <span class="form-helper">Batas Validasi: TA 2026/2027</span>
       </div>
       <div class="timeline-body">
         ${nodes

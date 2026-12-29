@@ -8,7 +8,7 @@ function renderDetailStatusView(root) {
   if (AppState.simFlags.detailConnError) {
     root.innerHTML = `
       <div class="breadcrumb">
-        <a data-nav="beranda">Beranda</a> <span>›</span>
+        <span>Beranda</span> <span>›</span>
         <a data-nav="penelitian">Penelitian Saya</a> <span>›</span>
         <span class="current">Detail Status Penelitian</span>
       </div>
@@ -34,7 +34,7 @@ function renderDetailStatusView(root) {
         </p>
         <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
           <button type="button" class="btn btn-primary" id="btn-retry-conn">↻ Coba Lagi / Muat Ulang</button>
-          <button type="button" class="btn btn-secondary" id="btn-conn-home">Kembali ke Beranda</button>
+          <button type="button" class="btn btn-secondary" id="btn-conn-home">Kembali ke Penelitian Saya</button>
         </div>
         <div class="form-helper">
           Kendala koneksi berlanjut lebih dari 5 menit?<br/>
@@ -43,9 +43,8 @@ function renderDetailStatusView(root) {
       </div>
     `;
 
-    root.querySelector('[data-nav="beranda"]').addEventListener('click', () => navigate('beranda'));
     root.querySelector('[data-nav="penelitian"]').addEventListener('click', () => navigate('penelitian'));
-    document.getElementById('btn-conn-home').addEventListener('click', () => navigate('beranda'));
+    document.getElementById('btn-conn-home').addEventListener('click', () => navigate('penelitian'));
     document.getElementById('btn-retry-conn').addEventListener('click', () => {
       AppState.simFlags.detailConnError = false;
       TestingTracker.updateUI();
@@ -220,7 +219,7 @@ function renderDetailStatusView(root) {
 
   root.innerHTML = `
     <div class="breadcrumb">
-      <a data-nav="beranda">Beranda</a> <span>›</span>
+      <span>Beranda</span> <span>›</span>
       <a data-nav="penelitian">Penelitian Saya</a> <span>›</span>
       <span class="current">Detail Status Penelitian</span>
     </div>
@@ -292,7 +291,6 @@ function renderDetailStatusView(root) {
     </div>
   `;
 
-  root.querySelector('[data-nav="beranda"]').addEventListener('click', () => navigate('beranda'));
   root.querySelector('[data-nav="penelitian"]').addEventListener('click', () => navigate('penelitian'));
   document.getElementById('btn-detail-back').addEventListener('click', () => navigate('penelitian'));
 }

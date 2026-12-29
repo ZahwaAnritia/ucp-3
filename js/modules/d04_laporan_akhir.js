@@ -175,7 +175,7 @@ function renderLaporanAkhirView(root) {
 
   root.innerHTML = `
     <div class="breadcrumb">
-      <a data-nav="beranda">Beranda</a>
+      <span>Beranda</span>
       <span>›</span>
       <a data-nav="penelitian">Penelitian Saya</a>
       <span>›</span>
@@ -264,7 +264,6 @@ function renderLaporanAkhirView(root) {
     </div>
   `;
 
-  root.querySelector('[data-nav="beranda"]').addEventListener('click', () => navigate('beranda'));
   root.querySelector('[data-nav="penelitian"]').addEventListener('click', () => navigate('penelitian'));
 
   const handleMainFile = (name, size) => {

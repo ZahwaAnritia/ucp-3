@@ -69,6 +69,7 @@ function closeModal() {
 
 /* ---------- Navigation ---------- */
 function navigate(route) {
+  if (route === 'beranda') return;
   AppState.route = route;
   document.getElementById('sidebar')?.classList.remove('is-open');
   updateSidebarActive();
@@ -166,7 +167,7 @@ function renderPengajuanProposal(root) {
   if (AppState.simFlags.emptyWaves) {
     root.innerHTML = `
       <div class="breadcrumb">
-        <a data-nav="beranda">Beranda</a> <span>›</span>
+        <span>Beranda</span> <span>›</span>
         <span class="current">Pengajuan Proposal</span>
       </div>
 
@@ -190,7 +191,6 @@ function renderPengajuanProposal(root) {
         </div>
       </div>
     `;
-    root.querySelector('[data-nav="beranda"]').addEventListener('click', () => navigate('beranda'));
     document.getElementById('btn-empty-restore-waves').addEventListener('click', () => {
       AppState.simFlags.emptyWaves = false;
       TestingTracker.updateUI();
@@ -246,7 +246,7 @@ function renderPengajuanProposal(root) {
 
   root.innerHTML = `
     <div class="breadcrumb">
-      <a data-nav="beranda">Beranda</a> <span>›</span>
+      <span>Beranda</span> <span>›</span>
       <span class="current">Pengajuan Proposal</span>
     </div>
 
@@ -281,7 +281,6 @@ function renderPengajuanProposal(root) {
     <div class="table-wrapper" id="drafts-table-container"></div>
   `;
 
-  root.querySelector('[data-nav="beranda"]').addEventListener('click', () => navigate('beranda'));
   root.querySelectorAll('.btn-unduh-template').forEach((btn) => {
     btn.addEventListener('click', () => openTemplateModal(btn.dataset.waveId));
   });
@@ -555,7 +554,7 @@ function renderProposalForm(root) {
 
   root.innerHTML = `
     <div class="breadcrumb">
-      <a data-nav="beranda">Beranda</a> <span>›</span>
+      <span>Beranda</span> <span>›</span>
       <a data-nav="pengajuan">Pengajuan Proposal</a> <span>›</span>
       <span class="current">Formulir Pengajuan Proposal</span>
     </div>
@@ -587,7 +586,6 @@ function renderProposalForm(root) {
     <div id="form-step-body"></div>
   `;
 
-  root.querySelector('[data-nav="beranda"]').addEventListener('click', () => navigate('beranda'));
   root.querySelector('[data-nav="pengajuan"]').addEventListener('click', () => navigate('pengajuan'));
 
   const stepBody = document.getElementById('form-step-body');
@@ -1395,7 +1393,7 @@ function renderPenelitianSaya(root) {
   if (AppState.simFlags.emptyProposals) {
     root.innerHTML = `
       <div class="breadcrumb">
-        <a data-nav="beranda">Beranda</a> <span>›</span>
+        <span>Beranda</span> <span>›</span>
         <span class="current">Penelitian Saya</span>
       </div>
 
@@ -1422,7 +1420,6 @@ function renderPenelitianSaya(root) {
       </div>
     `;
 
-    root.querySelector('[data-nav="beranda"]').addEventListener('click', () => navigate('beranda'));
     document.getElementById('btn-empty-ajukan').addEventListener('click', () => {
       AppState.simFlags.emptyProposals = false;
       TestingTracker.updateUI();
@@ -1438,7 +1435,7 @@ function renderPenelitianSaya(root) {
 
   root.innerHTML = `
     <div class="breadcrumb">
-      <a data-nav="beranda">Beranda</a> <span>›</span>
+      <span>Beranda</span> <span>›</span>
       <span class="current">Penelitian Saya</span>
     </div>
 
@@ -1498,7 +1495,6 @@ function renderPenelitianSaya(root) {
     <div class="table-wrapper" id="proposals-table-container"></div>
   `;
 
-  root.querySelector('[data-nav="beranda"]').addEventListener('click', () => navigate('beranda'));
   document.getElementById('btn-top-ajukan').addEventListener('click', () => navigate('pengajuan'));
 
   document.getElementById('prop-search').addEventListener('input', (e) => { AppState.propSearch = e.target.value; AppState.propPage = 1; renderProposalsTable(); });

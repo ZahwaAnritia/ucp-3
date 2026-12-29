@@ -93,6 +93,13 @@
   color: var(--white-500);
 }
 
+.nav-item:disabled,
+.nav-item.is-disabled {
+  cursor: default;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
 .nav-item.is-active {
   background: var(--primary-500);
   color: var(--white-500);

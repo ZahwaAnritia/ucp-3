@@ -33,8 +33,8 @@
 }
 
 .brand-logo {
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   object-fit: contain;
   flex-shrink: 0;
@@ -145,6 +145,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -154,28 +155,33 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
+  flex: 0 1 auto;
 }
 
 .mobile-menu-btn {
   display: none;
+  flex-shrink: 0;
 }
 
 .user-profile {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin-left: auto;
+  flex-shrink: 0;
 }
 
 .user-avatar {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: var(--primary-900);
   color: var(--white-500);
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .user-name {
@@ -183,17 +189,19 @@
   font-weight: 600;
   color: var(--blue-800);
   line-height: 1.25;
+  white-space: nowrap;
 }
 
 .user-role {
   font-size: var(--text-caption-size);
   color: var(--gray-700);
   line-height: 1.25;
+  white-space: nowrap;
 }
 
 /* ---------- Content Container ---------- */
 .main-content {
-  padding: 26px 36px 56px;
+  padding: 16px 36px 48px;
   max-width: 1280px;
   width: 100%;
 }
@@ -204,7 +212,7 @@
   gap: 8px;
   font-size: var(--text-caption-size);
   color: var(--gray-700);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .breadcrumb a {
@@ -228,9 +236,9 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 20px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--gray-200);
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   flex-wrap: wrap;
 }
 
@@ -795,6 +803,86 @@
   color: var(--primary-700);
 }
 
+/* ---------- Penelitian Saya Table Layout (Desktop 1366px & 1440px Fit) ---------- */
+.proposals-table th,
+.proposals-table td {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.proposals-table th:first-child,
+.proposals-table td:first-child {
+  padding-left: 14px;
+}
+
+.proposals-table th:last-child,
+.proposals-table td:last-child {
+  padding-right: 14px;
+}
+
+.proposals-table .col-judul {
+  text-align: left;
+  min-width: 170px;
+  line-height: 1.4;
+}
+
+.proposals-table td.col-judul {
+  font-weight: 700;
+}
+
+.proposals-table .col-skema {
+  text-align: center;
+  width: 1%;
+}
+
+.proposals-table .col-tahapan {
+  text-align: left;
+  width: 112px;
+  min-width: 108px;
+}
+
+.proposals-table td.col-tahapan {
+  white-space: normal;
+  line-height: 1.35;
+  color: var(--blue-400);
+}
+
+.proposals-table .col-status {
+  text-align: center;
+  width: 1%;
+}
+
+.proposals-table .col-aksi {
+  text-align: right;
+  width: 1%;
+}
+
+.proposals-table .action-cell-group {
+  gap: 6px;
+}
+
+.proposals-table .btn-dl-stage-tpl {
+  padding: 0 9px;
+  gap: 5px;
+}
+
+.proposals-table .btn-stage-action {
+  min-width: 180px;
+  padding: 0 9px;
+}
+
+.proposals-table .badge-sent-outline {
+  min-width: 180px;
+  justify-content: center;
+  padding: 0 9px;
+}
+
+.proposals-table .link-detail {
+  padding: 6px 6px;
+  min-width: 64px;
+  text-align: right;
+}
+
 /* ---------- D05 Detail Status Timeline & Split Grid ---------- */
 .status-banner-card {
   background: var(--white-500);
@@ -1082,7 +1170,8 @@
 
   .sidebar.is-open { transform: translateX(0); box-shadow: var(--shadow-lg); }
   .mobile-menu-btn { display: inline-flex; }
-  .main-content { padding: 18px 18px 40px; }
+  .topbar { padding: 0 18px; gap: 10px; }
+  .main-content { padding: 14px 18px 40px; }
 
   .wave-meta-grid,
   .form-row-2,
@@ -1095,4 +1184,10 @@
   .timeline-node::before { display: none; }
   .stepper-card { flex-direction: column; align-items: flex-start; }
   .step-line { display: none; }
+}
+
+@media (max-width: 640px) {
+  .topbar { padding: 0 14px; gap: 8px; }
+  .topbar-left { gap: 8px; }
+  .user-profile > div:last-child { display: none; }
 }

@@ -1590,17 +1590,17 @@ function renderProposalsTable() {
       if (p.tahapan === 'Surat Kesanggupan') {
         extraActions = `
           <button class="btn btn-secondary btn-sm btn-dl-stage-tpl" data-doc="Surat_Kesanggupan">${ICONS.download} Template</button>
-          <button class="btn btn-primary btn-sm btn-open-d02" data-prop-id="${p.id}">Unggah Kesanggupan</button>
+          <button class="btn btn-primary btn-sm btn-stage-action btn-open-d02" data-prop-id="${p.id}">Unggah Kesanggupan</button>
         `;
       } else if (p.tahapan === 'Laporan Kemajuan') {
         extraActions = `
           <button class="btn btn-secondary btn-sm btn-dl-stage-tpl" data-doc="Laporan_Kemajuan">${ICONS.download} Template</button>
-          <button class="btn btn-primary btn-sm btn-open-d03" data-prop-id="${p.id}">Unggah Laporan Kemajuan</button>
+          <button class="btn btn-primary btn-sm btn-stage-action btn-open-d03" data-prop-id="${p.id}">Unggah Laporan Kemajuan</button>
         `;
       } else if (p.tahapan === 'Laporan Akhir' && p.status !== 'Selesai' && p.status !== 'Selesai Tidak Tuntas') {
         extraActions = `
           <button class="btn btn-secondary btn-sm btn-dl-stage-tpl" data-doc="Laporan_Akhir">${ICONS.download} Template</button>
-          <button class="btn btn-primary btn-sm btn-open-d04" data-prop-id="${p.id}">Unggah Laporan Akhir</button>
+          <button class="btn btn-primary btn-sm btn-stage-action btn-open-d04" data-prop-id="${p.id}">Unggah Laporan Akhir</button>
         `;
       } else if (p.tahapan === 'Laporan Akhir' && p.status === 'Selesai') {
         extraActions = `<span class="badge-sent-outline">${ICONS.check} Laporan Akhir Terkirim</span>`;
@@ -1608,11 +1608,11 @@ function renderProposalsTable() {
 
       return `
         <tr>
-          <td style="font-weight:700; min-width:220px; max-width:300px;">${escapeHtml(p.judul)}</td>
-          <td class="cell-nowrap"><span class="badge badge-skema">${escapeHtml(p.skemaShort)}</span></td>
-          <td class="cell-nowrap" style="color:var(--blue-400);">${escapeHtml(p.tahapan)}</td>
-          <td class="cell-nowrap">${renderStatusBadgeHtml(p.status)}</td>
-          <td class="cell-actions">
+          <td class="col-judul">${escapeHtml(p.judul)}</td>
+          <td class="col-skema cell-nowrap"><span class="badge badge-skema">${escapeHtml(p.skemaShort)}</span></td>
+          <td class="col-tahapan">${escapeHtml(p.tahapan)}</td>
+          <td class="col-status cell-nowrap">${renderStatusBadgeHtml(p.status)}</td>
+          <td class="col-aksi cell-actions">
             <div class="action-cell-group">
               ${extraActions}
               <button class="link-detail btn-open-d05" data-prop-id="${p.id}">Detail →</button>
@@ -1630,14 +1630,14 @@ function renderProposalsTable() {
 
   container.innerHTML = `
     <div class="table-scroll">
-      <table class="data-table">
+      <table class="data-table proposals-table">
         <thead>
           <tr>
-            <th style="text-align:left;">Judul Penelitian</th>
-            <th style="text-align:left;">Skema</th>
-            <th style="text-align:left;">Tahapan</th>
-            <th style="text-align:left;">Status</th>
-            <th style="text-align:right;">Aksi</th>
+            <th class="col-judul">Judul Penelitian</th>
+            <th class="col-skema">Skema</th>
+            <th class="col-tahapan">Tahapan</th>
+            <th class="col-status">Status</th>
+            <th class="col-aksi">Aksi</th>
           </tr>
         </thead>
         <tbody>${rowsHtml}</tbody>

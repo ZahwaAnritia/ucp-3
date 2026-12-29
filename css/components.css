@@ -828,7 +828,7 @@ textarea {
 /* ---------- Toast Notification (Top-Right, Uniform Style) ---------- */
 .toast-container {
   position: fixed;
-  top: 78px;
+  top: 68px;
   right: 24px;
   z-index: 1200;
   display: flex;

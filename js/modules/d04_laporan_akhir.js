@@ -240,12 +240,6 @@ function renderLaporanAkhirView(root) {
         </div>
         ${file ? `<div class="upload-zone-caption">Format .PDF, Maksimal 10 MB</div>` : ''}
         ${file && !file.valid ? `<div class="form-error" style="margin-top:8px;">${ICONS.alertCircle} <span>${escapeHtml(file.errorMsg)}</span></div>` : ''}
-
-        <div class="sample-chips" style="margin-top:12px;">
-          <span class="form-helper">Simulasi cepat:</span>
-          <button type="button" class="sample-chip" id="la-sim-pdf">✓ Laporan_Akhir_Penelitian_2026.pdf (2.4 MB)</button>
-          <button type="button" class="sample-chip" id="la-sim-err">✕ Laporan_Akhir_Penelitian_2026.docx (13.8 MB)</button>
-        </div>
       </div>
 
       <!-- Card 2: Kelengkapan Luaran Wajib -->
@@ -315,9 +309,6 @@ function renderLaporanAkhirView(root) {
     d.validationErrors = d.validationErrors.filter((e) => !e.includes('File Laporan Akhir'));
     renderLaporanAkhirView(root);
   });
-
-  document.getElementById('la-sim-pdf').addEventListener('click', () => handleMainFile('Laporan_Akhir_Penelitian_2026.pdf', 2516582));
-  document.getElementById('la-sim-err').addEventListener('click', () => handleMainFile('Laporan_Akhir_Penelitian_2026.docx', 14470348));
 
   root.querySelectorAll('[data-la-tab]').forEach((btn) => {
     btn.addEventListener('click', () => {

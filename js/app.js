@@ -1216,12 +1216,6 @@ function renderFormStep3(container) {
         <div class="${dropzoneClass}" id="upload-dropzone">${dropzoneInner}</div>
         ${file ? `<div class="upload-zone-caption">Format .PDF, Maksimal 10 MB</div>` : ''}
         ${fileErrorHtml}
-
-        <div class="sample-chips" style="margin-top:14px;">
-          <span class="form-helper">Simulasi cepat:</span>
-          <button type="button" class="sample-chip" id="btn-sim-pdf">✓ Proposal_IoT_2026.pdf (2.4 MB)</button>
-          <button type="button" class="sample-chip" id="btn-sim-docx">✕ Proposal_IoT_2026.docx (2.4 MB)</button>
-        </div>
       </div>
     </div>
 
@@ -1262,8 +1256,6 @@ function renderFormStep3(container) {
   document.getElementById('input-usulan-pub')?.addEventListener('change', (e) => { f.usulanPublikasi = e.target.value; });
   document.getElementById('input-usulan-hki')?.addEventListener('change', (e) => { f.usulanHKI = e.target.value; });
 
-  document.getElementById('btn-sim-pdf').addEventListener('click', () => processFile('Proposal_IoT_2026.pdf', 2516582));
-  document.getElementById('btn-sim-docx').addEventListener('click', () => processFile('Proposal_IoT_2026.docx', 2516582));
   document.getElementById('btn-step3-prev').addEventListener('click', () => { f.step = 2; renderProposalForm(document.getElementById('main-content')); });
   document.getElementById('btn-save-draft').addEventListener('click', handleSaveDraft);
 

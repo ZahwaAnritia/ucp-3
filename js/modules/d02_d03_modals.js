@@ -15,10 +15,6 @@ function openUploadDocModal(propId, mode) {
     ? 'Tarik berkas PDF surat bertanda tangan ke sini atau'
     : 'Tarik berkas PDF Laporan Kemajuan ke sini atau';
   const submitLabel = isD02 ? 'Kirim Surat Pernyataan' : 'Kirim Laporan Kemajuan';
-  const validSimName = isD02 ? 'Surat_Kesanggupan_Budi.pdf' : 'Laporan_Kemajuan_Penelitian_2026.pdf';
-  const validSimSize = isD02 ? 1258291 : 2516582; // 1.2 MB / 2.4 MB
-  const errorSimName = isD02 ? 'Surat_Kesanggupan_Scan.jpg' : 'Laporan_Kemajuan_Penelitian_2026.docx';
-  const errorSimSize = isD02 ? 7549747 : 15204352; // 7.2 MB / 14.5 MB
 
   let currentFile = null;
 
@@ -146,12 +142,6 @@ function openUploadDocModal(propId, mode) {
         `
             : ''
         }
-
-        <div class="sample-chips" style="margin-top:14px;">
-          <span class="form-helper">Simulasi cepat:</span>
-          <button type="button" class="sample-chip" id="doc-sim-valid">✓ ${validSimName} (${formatFileSize(validSimSize)})</button>
-          <button type="button" class="sample-chip" id="doc-sim-err">✕ ${errorSimName} (${formatFileSize(errorSimSize)})</button>
-        </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" id="modal-cancel">Batal</button>
@@ -196,16 +186,6 @@ function openUploadDocModal(propId, mode) {
         currentFile = validateFile(f.name, f.size);
         renderModal();
       }
-    });
-
-    document.getElementById('doc-sim-valid').addEventListener('click', () => {
-      currentFile = validateFile(validSimName, validSimSize);
-      renderModal();
-    });
-
-    document.getElementById('doc-sim-err').addEventListener('click', () => {
-      currentFile = validateFile(errorSimName, errorSimSize);
-      renderModal();
     });
 
     document.getElementById('doc-btn-submit').addEventListener('click', () => {

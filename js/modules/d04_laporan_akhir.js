@@ -484,17 +484,27 @@ function renderLaporanAkhirTabBody(container, prop, tabs) {
       <div class="form-row-2" style="margin-top:16px;">
         <div class="form-group" style="margin-bottom:0;">
           <label class="form-label-overline">LINK HOMEPAGE JURNAL / PROSIDING <span class="required">*</span></label>
-          <div class="input-inline-wrap">
+          <div class="input-inline-wrap has-icon-only">
             <input type="url" class="form-input ${d.fieldErrors.pubHome ? 'is-error' : ''}" id="pub-home" placeholder="https://..." value="${escapeHtml(p.linkHome)}" />
-            <a class="input-inline-link" id="pub-home-visit" href="${hasHomeUrl ? escapeHtml(p.linkHome.trim()) : '#'}" target="_blank" rel="noopener noreferrer" style="${hasHomeUrl ? '' : 'display:none;'}">Kunjungi</a>
+            <a class="input-inline-icon ${hasHomeUrl ? 'is-clickable' : ''}" id="pub-home-icon" href="${hasHomeUrl ? escapeHtml(p.linkHome.trim()) : '#'}" target="_blank" rel="noopener noreferrer" title="${hasHomeUrl ? 'Buka tautan' : 'Masukkan URL valid'}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </a>
           </div>
           ${d.fieldErrors.pubHome ? `<div class="form-error">${ICONS.alertCircle} ${escapeHtml(d.fieldErrors.pubHome)}</div>` : ''}
         </div>
         <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label-overline">LINK PAPER <span class="required">*</span></label>
-          <div class="input-inline-wrap">
+          <div class="form-label-row">
+            <label class="form-label-overline">LINK PAPER <span class="required">*</span></label>
+            <a class="label-external-link" id="pub-paper-visit" href="${hasPaperUrl ? escapeHtml(p.linkPaper.trim()) : '#'}" target="_blank" rel="noopener noreferrer" style="${hasPaperUrl ? '' : 'display:none;'}">
+              <span>Kunjungi</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+          <div class="input-inline-wrap has-icon-only">
             <input type="url" class="form-input ${d.fieldErrors.pubPaper ? 'is-error' : ''}" id="pub-paper" placeholder="https://doi.org/..." value="${escapeHtml(p.linkPaper)}" />
-            <a class="input-inline-link" id="pub-paper-visit" href="${hasPaperUrl ? escapeHtml(p.linkPaper.trim()) : '#'}" target="_blank" rel="noopener noreferrer" style="${hasPaperUrl ? '' : 'display:none;'}">Kunjungi</a>
+            <a class="input-inline-icon ${hasPaperUrl ? 'is-clickable' : ''}" id="pub-paper-icon" href="${hasPaperUrl ? escapeHtml(p.linkPaper.trim()) : '#'}" target="_blank" rel="noopener noreferrer" title="${hasPaperUrl ? 'Buka tautan' : 'Masukkan URL valid'}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </a>
           </div>
           ${d.fieldErrors.pubPaper ? `<div class="form-error">${ICONS.alertCircle} ${escapeHtml(d.fieldErrors.pubPaper)}</div>` : ''}
         </div>
@@ -516,19 +526,26 @@ function renderLaporanAkhirTabBody(container, prop, tabs) {
           if (chk) chk.style.display = e.target.value.trim() ? '' : 'none';
         }
         if (key === 'linkHome') {
-          const a = document.getElementById('pub-home-visit');
+          const iconLink = document.getElementById('pub-home-icon');
+          const ok = isValidHttpUrl(e.target.value);
+          if (iconLink) {
+            iconLink.classList.toggle('is-clickable', ok);
+            iconLink.href = ok ? e.target.value.trim() : '#';
+            iconLink.title = ok ? 'Buka tautan' : 'Masukkan URL valid';
+          }
+        }
+        if (key === 'linkPaper') {
+          const a = document.getElementById('pub-paper-visit');
+          const iconLink = document.getElementById('pub-paper-icon');
           const ok = isValidHttpUrl(e.target.value);
           if (a) {
             a.style.display = ok ? '' : 'none';
             if (ok) a.href = e.target.value.trim();
           }
-        }
-        if (key === 'linkPaper') {
-          const a = document.getElementById('pub-paper-visit');
-          const ok = isValidHttpUrl(e.target.value);
-          if (a) {
-            a.style.display = ok ? '' : 'none';
-            if (ok) a.href = e.target.value.trim();
+          if (iconLink) {
+            iconLink.classList.toggle('is-clickable', ok);
+            iconLink.href = ok ? e.target.value.trim() : '#';
+            iconLink.title = ok ? 'Buka tautan' : 'Masukkan URL valid';
           }
         }
         clearTabValidationIfEdited();
@@ -542,13 +559,22 @@ function renderLaporanAkhirTabBody(container, prop, tabs) {
     bind('pub-paper', 'linkPaper', 'pubPaper');
 
     const dummyPaperUrl = 'https://doi.org/10.1109/ACCESS.2026.1024001';
-    document.getElementById('pub-paper-visit')?.addEventListener('click', (e) => {
-      const targetUrl = (d.publikasi.linkPaper || '').trim();
-      if (targetUrl === dummyPaperUrl || /example\.(com|org)|placeholder/i.test(targetUrl)) {
-        e.preventDefault();
-        showToast('Simulasi Tautan Eksternal (Mode Demo)', `Tautan demo: ${targetUrl}`, 'success');
-      }
-    });
+    const attachSafeExternalLink = (elId, getter) => {
+      document.getElementById(elId)?.addEventListener('click', (e) => {
+        const targetUrl = (getter() || '').trim();
+        if (!isValidHttpUrl(targetUrl)) {
+          e.preventDefault();
+          return;
+        }
+        if (targetUrl === dummyPaperUrl || /example\.(com|org|ac\.id)|placeholder/i.test(targetUrl)) {
+          e.preventDefault();
+          showToast('Simulasi Tautan Eksternal (Mode Demo)', `Tautan demo: ${targetUrl}`, 'success');
+        }
+      });
+    };
+    attachSafeExternalLink('pub-home-icon', () => d.publikasi.linkHome);
+    attachSafeExternalLink('pub-paper-visit', () => d.publikasi.linkPaper);
+    attachSafeExternalLink('pub-paper-icon', () => d.publikasi.linkPaper);
     return;
   }
 
